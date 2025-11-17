@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sách khuyến mãi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .header-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 20px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 14px;
+        }
+        .btn-primary {
+            background-color: #007bff;
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+        .btn-edit {
+            background-color: #28a745;
+            color: white;
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+        .btn-delete {
+            background-color: #dc3545;
+            color: white;
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+        .search-form {
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+        .search-form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .search-form-group label {
+            font-size: 12px;
+            font-weight: bold;
+            color: #333;
+        }
+        .search-form input {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .date-input-wrapper {
+            position: relative;
+        }
+        .date-input-wrapper input[type="date"] {
+            padding-right: 35px;
+        }
+        .search-form button {
+            padding: 8px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .search-form button:hover {
+            background-color: #0056b3;
+        }
+        .btn-clear-search {
+            background-color: #dc3545 !important;
+            color: white !important;
+        }
+        .btn-clear-search:hover {
+            background-color: #c82333 !important;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+            font-weight: bold;
+        }
+        tbody tr:nth-child(odd) {
+            background-color: white;
+        }
+        tbody tr:nth-child(even) {
+            background-color: #f5f5f5;
+        }
+        tbody tr:hover {
+            background-color: #e3f2fd;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        .modal-content {
+            background-color: white;
+            margin: 15% auto;
+            padding: 20px;
+            border-radius: 8px;
+            width: 400px;
+            text-align: center;
+        }
+        .modal-buttons {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        .btn-yes {
+            background-color: #dc3545;
+            color: white;
+        }
+        .btn-no {
+            background-color: #6c757d;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Danh sách khuyến mãi</h1>
+        
+        <div class="header-actions">
+            <a href="promotion-form.html" class="btn btn-primary">Thêm khuyến mãi</a>
+            
+            <form class="search-form" id="searchForm">
+                <div class="search-form-group">
+                    <label for="searchDiscountAmount">Mức giảm giá (VNĐ)</label>
+                    <input type="number" id="searchDiscountAmount" name="discountAmount" placeholder="Số tiền" step="0.01" min="0">
+                </div>
+                <div class="search-form-group">
+                    <label for="searchDiscountPercent">Mức giảm giá (%)</label>
+                    <input type="number" id="searchDiscountPercent" name="discountPercent" placeholder="Phần trăm" step="0.01" min="0" max="100">
+                </div>
+                <div class="search-form-group">
+                    <label for="searchStartDate">Thời gian bắt đầu</label>
+                    <div class="date-input-wrapper">
+                        <input type="date" id="searchStartDate">
+                    </div>
+                    <input type="hidden" id="searchStartDateHidden" name="startDate">
+                </div>
+                <div class="search-form-group">
+                    <label for="searchEndDate">Thời gian kết thúc</label>
+                    <div class="date-input-wrapper">
+                        <input type="date" id="searchEndDate">
+                    </div>
+                    <input type="hidden" id="searchEndDateHidden" name="endDate">
+                </div>
+                <div class="search-form-group">
+                    <label>&nbsp;</label>
+                    <button type="submit">Tìm kiếm</button>
+                </div>
+                <div class="search-form-group">
+                    <label>&nbsp;</label>
+                    <a href="promotion-list.html" class="btn btn-clear-search">Xóa tìm kiếm</a>
+                </div>
+            </form>
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Tiêu đề</th>
+                    <th>Thời gian bắt đầu</th>
+                    <th>Thời gian kết thúc</th>
+                    <th>Mức giảm giá</th>
+                    <th>Chi Tiết</th>
+                    <th>Sửa</th>
+                    <th>Xóa</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Khuyến mãi hè siêu hot</td>
+                    <td>10/06/2025</td>
+                    <td>20/06/2025</td>
+                    <td>20000 VNĐ</td>
+                    <td>Giảm ngay 20.000 VNĐ cho các suất chiếu phim 2D.</td>
+                    <td><a href="promotion-form.html" class="btn btn-edit">Sửa</a></td>
+                    <td><button onclick="confirmDelete(1, 'Khuyến mãi hè siêu hot')" class="btn btn-delete">Xóa</button></td>
+                </tr>
+                <tr>
+                    <td>Ưu đãi cuối tuần</td>
+                    <td>01/07/2025</td>
+                    <td>05/07/2025</td>
+                    <td>15%</td>
+                    <td>Giảm 15% cho tất cả vé xem phim cuối tuần.</td>
+                    <td><a href="promotion-form.html" class="btn btn-edit">Sửa</a></td>
+                    <td><button onclick="confirmDelete(2, 'Ưu đãi cuối tuần')" class="btn btn-delete">Xóa</button></td>
+                </tr>
+                <tr>
+                    <td>Giảm giá thành viên mới</td>
+                    <td>01/08/2025</td>
+                    <td>15/08/2025</td>
+                    <td>50000 VNĐ</td>
+                    <td>Tặng ưu đãi đặc biệt cho thành viên mới đăng ký.</td>
+                    <td><a href="promotion-form.html" class="btn btn-edit">Sửa</a></td>
+                    <td><button onclick="confirmDelete(3, 'Giảm giá thành viên mới')" class="btn btn-delete">Xóa</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <!-- Modal xác nhận xóa -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <h3>Xác nhận xóa</h3>
+            <p id="deleteMessage"></p>
+            <div class="modal-buttons">
+                <button onclick="deletePromotion()" class="btn btn-yes">Yes</button>
+                <button onclick="closeModal()" class="btn btn-no">No</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let deleteId = null;
+        
+        function confirmDelete(id, title) {
+            deleteId = id;
+            document.getElementById('deleteMessage').textContent = 'Bạn có muốn xóa Chương trình khuyến mãi ' + title + '?';
+            document.getElementById('deleteModal').style.display = 'block';
+        }
+        
+        function closeModal() {
+            document.getElementById('deleteModal').style.display = 'none';
+        }
+        
+        function deletePromotion() {
+            alert('Xóa khuyến mãi ID: ' + deleteId + ' (Chức năng này chỉ hoạt động trong ứng dụng thực)');
+            closeModal();
+        }
+        
+        window.onclick = function(event) {
+            const modal = document.getElementById('deleteModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+        
+        // Chuyển đổi format từ dd/MM/yyyy sang yyyy-MM-dd cho date input
+        function convertToDateInputFormat(dateStr) {
+            if (!dateStr) return '';
+            const parts = dateStr.split('/');
+            if (parts.length === 3) {
+                const day = parts[0].padStart(2, '0');
+                const month = parts[1].padStart(2, '0');
+                const year = parts[2];
+                return year + '-' + month + '-' + day;
+            }
+            return dateStr;
+        }
+        
+        // Khi form submit, chuyển đổi format từ yyyy-MM-dd sang dd/MM/yyyy
+        document.getElementById('searchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const searchStartDateInput = document.getElementById('searchStartDate');
+            const searchEndDateInput = document.getElementById('searchEndDate');
+            const searchStartDateHidden = document.getElementById('searchStartDateHidden');
+            const searchEndDateHidden = document.getElementById('searchEndDateHidden');
+            
+            if (searchStartDateInput.value) {
+                const dateParts = searchStartDateInput.value.split('-');
+                if (dateParts.length === 3) {
+                    searchStartDateHidden.value = dateParts[2] + '/' + dateParts[1] + '/' + dateParts[0];
+                }
+            }
+            
+            if (searchEndDateInput.value) {
+                const dateParts = searchEndDateInput.value.split('-');
+                if (dateParts.length === 3) {
+                    searchEndDateHidden.value = dateParts[2] + '/' + dateParts[1] + '/' + dateParts[0];
+                }
+            }
+            
+            alert('Tìm kiếm (Chức năng này chỉ hoạt động trong ứng dụng thực)');
+        });
+    </script>
+</body>
+</html>
+

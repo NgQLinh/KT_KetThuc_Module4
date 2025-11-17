@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sách khuyến mãi - Preview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .header-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 20px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 14px;
+        }
+        .btn-primary {
+            background-color: #007bff;
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+        .btn-edit {
+            background-color: #28a745;
+            color: white;
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+        .btn-delete {
+            background-color: #dc3545;
+            color: white;
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+        .search-form {
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+        .search-form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .search-form-group label {
+            font-size: 12px;
+            font-weight: bold;
+            color: #333;
+        }
+        .search-form input {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .date-input-wrapper {
+            position: relative;
+        }
+        .date-input-wrapper input[type="date"] {
+            padding-right: 35px;
+        }
+        .date-input-wrapper::after {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            font-size: 16px;
+        }
+        .search-form button {
+            padding: 8px 15px;
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Danh sách khuyến mãi</h1>
+        
+        <div class="header-actions">
+            <a href="#" class="btn btn-primary">Thêm khuyến mãi</a>
+            
+            <form class="search-form" id="searchForm">
+                <div class="search-form-group">
+                    <label for="searchDiscountAmount">Mức giảm giá</label>
+                    <input type="number" id="searchDiscountAmount" name="discountAmount" placeholder="Mức giảm giá" step="0.01" min="0">
+                </div>
+                <div class="search-form-group">
+                    <label for="searchStartDate">Thời gian bắt đầu</label>
+                    <div class="date-input-wrapper">
+                        <input type="date" id="searchStartDate">
+                    </div>
+                    <input type="hidden" id="searchStartDateHidden" name="startDate">
+                </div>
+                <div class="search-form-group">
+                    <label for="searchEndDate">Thời gian kết thúc</label>
+                    <div class="date-input-wrapper">
+                        <input type="date" id="searchEndDate">
+                    </div>
+                    <input type="hidden" id="searchEndDateHidden" name="endDate">
+                </div>
+                <div class="search-form-group">
+                    <label>&nbsp;</label>
+                    <button type="submit">Tìm kiếm</button>
+                </div>
+                <div class="search-form-group">
+                    <label>&nbsp;</label>
+                    <a href="#" class="btn" style="background-color: #6c757d; color: white;">Xóa tìm kiếm</a>
+                </div>
+            </form>
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Tiêu đề</th>
+                    <th>Thời gian bắt đầu</th>
+                    <th>Thời gian kết thúc</th>
+                    <th>Mức giảm giá</th>
+                    <th>Chi Tiết</th>
+                    <th>Sửa</th>
+                    <th>Xóa</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Khuyến mãi hè siêu hot</td>
+                    <td>10/06/2025</td>
+                    <td>20/06/2025</td>
+                    <td>20000 VNĐ</td>
+                    <td>Giảm ngay 20.000 VNĐ cho các suất chiếu phim 2D.</td>
+                    <td><a href="#" class="btn btn-edit">Sửa</a></td>
+                    <td><button class="btn btn-delete">Xóa</button></td>
+                </tr>
+                <tr>
+                    <td>Ưu đãi cuối tuần</td>
+                    <td>01/07/2025</td>
+                    <td>05/07/2025</td>
+                    <td>15%</td>
+                    <td>Giảm 15% cho tất cả vé xem phim cuối tuần.</td>
+                    <td><a href="#" class="btn btn-edit">Sửa</a></td>
+                    <td><button class="btn btn-delete">Xóa</button></td>
+                </tr>
+                <tr>
+                    <td>Giảm giá thành viên mới</td>
+                    <td>01/08/2025</td>
+                    <td>15/08/2025</td>
+                    <td>50000 VNĐ</td>
+                    <td>Tặng ưu đãi đặc biệt cho thành viên mới đăng ký.</td>
+                    <td><a href="#" class="btn btn-edit">Sửa</a></td>
+                    <td><button class="btn btn-delete">Xóa</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
+

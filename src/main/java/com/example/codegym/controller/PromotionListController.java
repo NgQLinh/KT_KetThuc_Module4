@@ -1,7 +1,7 @@
 package com.example.codegym.controller;
 
-import com.example.codegym.dao.PromotionDAO;
 import com.example.codegym.model.Promotion;
+import com.example.codegym.service.PromotionService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -14,7 +14,7 @@ import java.util.List;
 
 @WebServlet(name = "PromotionListController", value = "/promotions")
 public class PromotionListController extends HttpServlet {
-    private PromotionDAO promotionDAO = new PromotionDAO();
+    private PromotionService promotionService = new PromotionService();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -22,7 +22,7 @@ public class PromotionListController extends HttpServlet {
         List<Promotion> promotions = new ArrayList<>();
         
         try {
-            promotions = promotionDAO.getAll();
+            promotions = promotionService.getAllPromotions();
         } catch (Exception e) {
             errors.add("Lỗi kết nối database: " + e.getMessage());
             e.printStackTrace();

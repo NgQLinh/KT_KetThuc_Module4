@@ -194,7 +194,6 @@
     </div>
     
     <script>
-        // Chuyển đổi format từ dd/MM/yyyy sang yyyy-MM-dd cho date input
         function convertToDateInputFormat(dateStr) {
             if (!dateStr) return '';
             const parts = dateStr.split('/');
@@ -207,7 +206,6 @@
             return dateStr;
         }
         
-        // Toggle discount input based on type
         function toggleDiscountInput() {
             const discountType = document.querySelector('input[name="discountType"]:checked').value;
             const amountGroup = document.getElementById('discountAmountGroup');
@@ -230,9 +228,7 @@
             }
         }
         
-        // Khởi tạo giá trị cho date inputs
         document.addEventListener('DOMContentLoaded', function() {
-            // Khởi tạo discount type
             toggleDiscountInput();
             
             const startDateInput = document.getElementById('startDate');
@@ -240,7 +236,6 @@
             const startDateHidden = document.getElementById('startDateHidden');
             const endDateHidden = document.getElementById('endDateHidden');
             
-            // Nếu có giá trị từ server (format dd/MM/yyyy), chuyển sang yyyy-MM-dd
             <c:if test="${not empty promotion.formattedStartDate}">
                 const startDateValue = '${promotion.formattedStartDate}';
                 if (startDateValue) {
@@ -255,7 +250,6 @@
                 }
             </c:if>
             
-            // Khi form submit, chuyển đổi format từ yyyy-MM-dd sang dd/MM/yyyy
             document.querySelector('form').addEventListener('submit', function(e) {
                 if (startDateInput.value) {
                     const dateParts = startDateInput.value.split('-');
@@ -275,4 +269,3 @@
     </script>
 </body>
 </html>
-

@@ -1,7 +1,7 @@
 package com.example.codegym.controller;
 
-import com.example.codegym.dao.PromotionDAO;
 import com.example.codegym.model.Promotion;
+import com.example.codegym.service.PromotionService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -15,7 +15,7 @@ import java.util.List;
 
 @WebServlet(name = "PromotionSearchController", value = "/promotions/search")
 public class PromotionSearchController extends HttpServlet {
-    private PromotionDAO promotionDAO = new PromotionDAO();
+    private PromotionService promotionService = new PromotionService();
     private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     @Override
@@ -62,7 +62,7 @@ public class PromotionSearchController extends HttpServlet {
             }
         }
 
-        List<Promotion> promotions = promotionDAO.search(discountAmount, discountPercent, startDate, endDate);
+        List<Promotion> promotions = promotionService.searchPromotions(discountAmount, discountPercent, startDate, endDate);
         
         request.setAttribute("promotions", promotions);
         request.setAttribute("searchDiscountAmount", discountAmountStr);

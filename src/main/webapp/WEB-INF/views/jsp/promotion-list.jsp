@@ -1,6 +1,5 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -277,7 +276,6 @@
         </table>
     </div>
     
-    <!-- Modal xác nhận xóa -->
     <div id="deleteModal" class="modal">
         <div class="modal-content">
             <h3>Xác nhận xóa</h3>
@@ -295,7 +293,6 @@
     <script>
         function confirmDelete(id, title) {
             document.getElementById('deleteId').value = id;
-            // Escape single quotes trong title
             const escapedTitle = title.replace(/'/g, "\\'");
             document.getElementById('deleteMessage').textContent = 'Bạn có muốn xóa Chương trình khuyến mãi ' + escapedTitle + '?';
             document.getElementById('deleteForm').action = '${pageContext.request.contextPath}/promotions/delete';
@@ -313,7 +310,6 @@
             }
         }
         
-        // Chuyển đổi format từ dd/MM/yyyy sang yyyy-MM-dd cho date input
         function convertToDateInputFormat(dateStr) {
             if (!dateStr) return '';
             const parts = dateStr.split('/');
@@ -326,14 +322,12 @@
             return dateStr;
         }
         
-        // Khởi tạo giá trị cho date picker khi load trang
         document.addEventListener('DOMContentLoaded', function() {
             const searchStartDateInput = document.getElementById('searchStartDate');
             const searchEndDateInput = document.getElementById('searchEndDate');
             const searchStartDateHidden = document.getElementById('searchStartDateHidden');
             const searchEndDateHidden = document.getElementById('searchEndDateHidden');
             
-            // Nếu có giá trị từ server (format dd/MM/yyyy), chuyển sang yyyy-MM-dd
             <c:if test="${not empty searchStartDate}">
                 const startDateValue = '${searchStartDate}';
                 if (startDateValue) {
@@ -348,7 +342,6 @@
                 }
             </c:if>
             
-            // Khi form submit, chuyển đổi format từ yyyy-MM-dd sang dd/MM/yyyy
             document.getElementById('searchForm').addEventListener('submit', function(e) {
                 if (searchStartDateInput.value) {
                     const dateParts = searchStartDateInput.value.split('-');
@@ -368,4 +361,3 @@
     </script>
 </body>
 </html>
-
